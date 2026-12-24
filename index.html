@@ -1,67 +1,597 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<title>頁面轉向中...</title>
-<style>
-  /* 頁面置中 & 佈局 */
-  html, body {
-    height: 100%;
-    margin: 0;
-  }
-  body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* 垂直置中 */
-    align-items: center;    /* 水平置中 */
-    font-family: "微軟正黑體", sans-serif;
-    font-size: 18px;
-    opacity: 1;
-    transition: opacity 1s ease;
-    background: #f0f0f0;
-  }
-  /* 淡出效果 */
-  body.fade-out {
-    opacity: 0;
-  }
-  /* 轉圈圈 */
-  .spinner {
-    margin: 20px 0;
-    width: 40px;
-    height: 40px;
-    border: 4px solid #ccc;
-    border-top-color: #3498db; /* 藍色 */
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-  }
-  /* 轉圈動畫 */
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-  a {
-    color: #3498db;
-    text-decoration: none;
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平凡的偉人--周榮富｜網站入口</title>
+  <meta name="description" content="「平凡的偉人--周榮富」紀念網站入口，提供前往現代化新版數位典藏網站與 2004 年榮富國小師生原版網站之雙版本選擇。" />
+
+  <!-- Google Fonts: Noto Serif TC（人文標題）& Noto Sans TC（內文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. 設計變數（沿用「典雅書香 · 硃砂紅」紀念館配色）
+       ===================================================================== */
+    :root {
+      --bg-page: #F9F5EE;
+      --bg-card: #FFFDF9;
+      --bg-card-hover: #FFFFFF;
+      --bg-soft: #EFE8DA;
+      --border: #E0D5C5;
+      --border-strong: #CBBBA5;
+
+      --accent: #8A1C14;           /* 硃砂紅：主視覺與推薦卡片 */
+      --accent-hover: #6E150E;
+      --accent-soft: rgba(138, 28, 20, 0.08);
+
+      --legacy: #A67C52;           /* 古木褐：2004 原版封存卡片 */
+      --legacy-dark: #7A5634;
+      --legacy-soft: rgba(166, 124, 82, 0.11);
+
+      --gold: #D9A05B;             /* 晨曦金：飾線與焦點框 */
+      --gold-text: #8C6232;
+
+      --text-primary: #2C2623;
+      --text-secondary: #52453C;
+      --text-muted: #6C5849;
+
+      --shadow-card: 0 6px 22px rgba(44, 38, 35, 0.06);
+      --shadow-card-hover: 0 18px 40px rgba(44, 38, 35, 0.12);
+      --shadow-emblem: 0 4px 14px rgba(44, 38, 35, 0.08);
+
+      --font-serif: 'Noto Serif TC', 'Songti TC', Georgia, serif;
+      --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =====================================================================
+       2. 基礎重設與頁面背景（垂直與水平置中）
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      line-height: 1.75;
+      background-color: var(--bg-page);
+      /* 溫潤宣紙漸層底紋，增加空間層次而不搶主視覺 */
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(217, 160, 91, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 45% at 50% 100%, rgba(138, 28, 20, 0.05) 0%, transparent 70%);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* =====================================================================
+       3. 主容器佈局
+       ===================================================================== */
+    .portal-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       4. 頁首區（校徽、主標題、副標與飾線）
+       ===================================================================== */
+    .portal-header {
+      text-align: center;
+      max-width: 640px;
+      margin-bottom: 42px;
+      animation: fadeUp 0.65s var(--ease) both;
+    }
+
+    /* 校徽容器：若外部校徽暫無法載入，會自動切換為硃砂「榮」字印記備援 */
+    .emblem-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-emblem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .emblem-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .seal-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.65rem;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold-text);
+      margin-bottom: 8px;
+    }
+
+    .site-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .site-subtitle {
+      font-size: clamp(0.92rem, 1.8vw, 1.02rem);
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* 古典細線菱形分隔飾條 */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px auto 0;
+      width: 180px;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornament-diamond {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       5. 雙卡片選擇區（桌機並排、手機垂直堆疊、等高對齊）
+       ===================================================================== */
+    .cards-grid {
+      width: 100%;
+      max-width: 880px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .entry-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 30px 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease), background-color 0.28s var(--ease);
+      animation: fadeUp 0.7s var(--ease) both;
+    }
+
+    .entry-card:nth-child(1) { animation-delay: 0.1s; }
+    .entry-card:nth-child(2) { animation-delay: 0.18s; }
+
+    /* 卡片頂部色帶：強化兩版差異 */
+    .entry-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--border-strong);
+      transition: height 0.24s var(--ease);
+    }
+
+    .entry-card--new::before {
+      background: linear-gradient(90deg, var(--accent), #B23A2E);
+    }
+
+    .entry-card--legacy::before {
+      background: linear-gradient(90deg, var(--legacy), var(--gold));
+    }
+
+    .entry-card:hover {
+      transform: translateY(-5px);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .entry-card--new:hover {
+      border-color: rgba(138, 28, 20, 0.42);
+    }
+
+    .entry-card--legacy:hover {
+      border-color: rgba(166, 124, 82, 0.55);
+    }
+
+    /* 標籤列 */
+    .card-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .entry-card--new .card-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(138, 28, 20, 0.2);
+    }
+
+    .entry-card--legacy .card-badge {
+      background: var(--legacy-soft);
+      color: var(--legacy-dark);
+      border: 1px solid rgba(166, 124, 82, 0.28);
+    }
+
+    /* 圖示圓框 */
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      transition: transform 0.28s var(--ease);
+    }
+
+    .entry-card:hover .card-icon {
+      transform: scale(1.05);
+    }
+
+    .entry-card--new .card-icon {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(138, 28, 20, 0.14);
+    }
+
+    .entry-card--legacy .card-icon {
+      background: var(--legacy-soft);
+      color: var(--legacy-dark);
+      border: 1px solid rgba(166, 124, 82, 0.22);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.52rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    /* 特色關鍵字標籤 */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tag-item {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* 底部按鈕列（margin-top: auto 確保雙卡按鈕永遠水平切齊） */
+    .card-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease), border-color 0.24s var(--ease);
+    }
+
+    .card-cta svg {
+      transition: transform 0.24s var(--ease);
+    }
+
+    .entry-card:hover .card-cta svg {
+      transform: translateX(4px);
+    }
+
+    .entry-card--new .card-cta {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1.5px solid var(--accent);
+    }
+
+    .entry-card--new:hover .card-cta {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .entry-card--legacy .card-cta {
+      background: transparent;
+      color: var(--legacy-dark);
+      border: 1.5px solid var(--legacy);
+    }
+
+    .entry-card--legacy:hover .card-cta {
+      background: var(--legacy);
+      color: #FFFFFF;
+      border-color: var(--legacy);
+    }
+
+    /* =====================================================================
+       6. 簡潔頁腳
+       ===================================================================== */
+    .portal-footer {
+      width: 100%;
+      padding: 20px 24px 28px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .portal-footer a {
+      color: var(--accent);
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .portal-footer a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* =====================================================================
+       7. 進場動畫與響應式設定
+       ===================================================================== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .portal-shell {
+        padding: 36px 18px 24px;
+      }
+
+      .portal-header {
+        margin-bottom: 30px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .entry-card {
+        padding: 28px 22px 24px;
+      }
+
+      .card-title {
+        font-size: 1.38rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portal-header,
+      .entry-card {
+        animation: none;
+      }
+
+      .entry-card,
+      .card-icon,
+      .card-cta,
+      .card-cta svg {
+        transition: none;
+      }
+
+      .entry-card:hover {
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <p>正在將您導向至 <a href="index.htm">周榮富紀念網站</a>...</p>
-  <div class="spinner"></div>
 
-<script>
-  window.onload = function() {
-    setTimeout(() => {
-      document.body.classList.add('fade-out');
-      setTimeout(() => {
-        window.location.href = "index.htm";
-      }, 1000);
-    }, 1500); // 先停留1.5秒讓動畫轉起來
-  };
-</script>
+  <main class="portal-shell">
+    <!-- 頁首：校徽與網站總標題 -->
+    <header class="portal-header">
+      <div class="emblem-box">
+        <img
+          src="https://rongfu193.github.io/rongfu-memorial/logo.png"
+          alt="榮富國小校徽"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <span class="seal-fallback" aria-hidden="true">榮</span>
+      </div>
+
+      <p class="eyebrow">榮富國小 · 校史與紀念典藏</p>
+      <h1 class="site-title">平凡的偉人--周榮富</h1>
+      <p class="site-subtitle">
+        感念周榮富老先生興學育才、回饋鄉里之典範<br />
+        請選擇欲瀏覽的網站版本
+      </p>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="ornament-diamond"></span>
+      </div>
+    </header>
+
+    <!-- 雙版本入口卡片 -->
+    <nav class="cards-grid" aria-label="網站版本選擇">
+      <!-- 卡片一：現代化新版紀念網站 -->
+      <a class="entry-card entry-card--new" href="https://rongfu193.github.io/rongfu-memorial/">
+        <div class="card-badge-row">
+          <span class="card-badge">推薦瀏覽 · 現代化新版</span>
+        </div>
+
+        <div class="card-icon" aria-hidden="true">
+          <!-- 書頁與行動裝置意象圖示 -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </div>
+
+        <h2 class="card-title">新版紀念網站</h2>
+        <p class="card-desc">
+          重新排版設計，支援手機、平板與電腦閱讀；提供老照片燈箱放大、影片播放與全站即時搜尋功能。
+        </p>
+
+        <div class="card-tags" aria-label="新版特色">
+          <span class="tag-item">手機友善</span>
+          <span class="tag-item">燈箱放大</span>
+          <span class="tag-item">全站搜尋</span>
+        </div>
+
+        <div class="card-cta">
+          <span>前往新版網站</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </div>
+      </a>
+
+      <!-- 卡片二：2004 年學生製作原版網站（相對路徑指向同資料夾的 index.htm） -->
+      <a class="entry-card entry-card--legacy" href="index.htm">
+        <div class="card-badge-row">
+          <span class="card-badge">2004 原版封存</span>
+        </div>
+
+        <div class="card-icon" aria-hidden="true">
+          <!-- 經典三頁框瀏覽器意象圖示 -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="9" y1="9" x2="9" y2="20" />
+          </svg>
+        </div>
+
+        <h2 class="card-title">2004 原版網站</h2>
+        <p class="card-desc">
+          完整保留民國 92–93 年榮富國小師生製作之原始頁框與排版風貌，重溫早期校園專題網頁紀錄。
+        </p>
+
+        <div class="card-tags" aria-label="原版特色">
+          <span class="tag-item">師生原作</span>
+          <span class="tag-item">原始頁框</span>
+          <span class="tag-item">800×600 風貌</span>
+        </div>
+
+        <div class="card-cta">
+          <span>進入原版網站</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </div>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="portal-footer">
+    <a href="https://www.lfes.ntpc.edu.tw" target="_blank" rel="noopener noreferrer">新北市榮富國小</a>
+    ｜「平凡的偉人--周榮富」數位典藏與原版封存
+  </footer>
+
 </body>
 </html>
-
