@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>平凡的偉人--周榮富｜網站入口</title>
-  <meta name="description" content="「平凡的偉人--周榮富」紀念網站入口，提供前往現代化新版數位典藏網站與 2004 年榮富國小師生原版網站之雙版本選擇。" />
+  <meta name="description" content="「平凡的偉人--周榮富」紀念網站入口，提供前往現代化新版數位典藏網站、適合學生閱讀的周榮富爺爺的故事兒童版，以及 2004 年榮富國小師生原版網站之三版本選擇。" />
 
   <!-- Google Fonts: Noto Serif TC（人文標題）& Noto Sans TC（內文） -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +13,7 @@
 
   <style>
     /* =====================================================================
-       1. 設計變數（沿用「典雅書香 · 硃砂紅」紀念館配色）
+       1. 設計變數（沿用「典雅書香 · 硃砂紅」配色，並加入兒童版「松竹綠」）
        ===================================================================== */
     :root {
       --bg-page: #F9F5EE;
@@ -23,9 +23,13 @@
       --border: #E0D5C5;
       --border-strong: #CBBBA5;
 
-      --accent: #8A1C14;           /* 硃砂紅：主視覺與推薦卡片 */
+      --accent: #8A1C14;           /* 硃砂紅：現代化新版紀念網站 */
       --accent-hover: #6E150E;
       --accent-soft: rgba(138, 28, 20, 0.08);
+
+      --kids: #2F6F5B;             /* 松竹綠：兒童故事版（溫潤書香且具活力） */
+      --kids-hover: #235646;
+      --kids-soft: rgba(47, 111, 91, 0.09);
 
       --legacy: #A67C52;           /* 古木褐：2004 原版封存卡片 */
       --legacy-dark: #7A5634;
@@ -92,12 +96,12 @@
     }
 
     /* =====================================================================
-       3. 主容器佈局
+       3. 主容器佈局（配合三張卡片適度放寬最大寬度）
        ===================================================================== */
     .portal-shell {
       flex: 1;
       width: 100%;
-      max-width: 960px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 48px 24px 36px;
       display: flex;
@@ -206,14 +210,14 @@
     }
 
     /* =====================================================================
-       5. 雙卡片選擇區（桌機並排、手機垂直堆疊、等高對齊）
+       5. 三卡片選擇區（桌機三欄並排、平板/手機垂直堆疊、等高對齊）
        ===================================================================== */
     .cards-grid {
       width: 100%;
-      max-width: 880px;
+      max-width: 1100px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
       align-items: stretch;
     }
 
@@ -221,7 +225,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      padding: 34px 30px 30px;
+      padding: 30px 26px 26px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -231,10 +235,11 @@
       animation: fadeUp 0.7s var(--ease) both;
     }
 
-    .entry-card:nth-child(1) { animation-delay: 0.1s; }
-    .entry-card:nth-child(2) { animation-delay: 0.18s; }
+    .entry-card:nth-child(1) { animation-delay: 0.08s; }
+    .entry-card:nth-child(2) { animation-delay: 0.16s; }
+    .entry-card:nth-child(3) { animation-delay: 0.24s; }
 
-    /* 卡片頂部色帶：強化兩版差異 */
+    /* 卡片頂部色帶：強化三種版本定位 */
     .entry-card::before {
       content: "";
       position: absolute;
@@ -248,6 +253,10 @@
 
     .entry-card--new::before {
       background: linear-gradient(90deg, var(--accent), #B23A2E);
+    }
+
+    .entry-card--kids::before {
+      background: linear-gradient(90deg, var(--kids), #5AA085);
     }
 
     .entry-card--legacy::before {
@@ -264,6 +273,10 @@
       border-color: rgba(138, 28, 20, 0.42);
     }
 
+    .entry-card--kids:hover {
+      border-color: rgba(47, 111, 91, 0.45);
+    }
+
     .entry-card--legacy:hover {
       border-color: rgba(166, 124, 82, 0.55);
     }
@@ -274,7 +287,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .card-badge {
@@ -294,6 +307,12 @@
       border: 1px solid rgba(138, 28, 20, 0.2);
     }
 
+    .entry-card--kids .card-badge {
+      background: var(--kids-soft);
+      color: var(--kids-hover);
+      border: 1px solid rgba(47, 111, 91, 0.24);
+    }
+
     .entry-card--legacy .card-badge {
       background: var(--legacy-soft);
       color: var(--legacy-dark);
@@ -302,8 +321,8 @@
 
     /* 圖示圓框 */
     .card-icon {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
       display: flex;
       align-items: center;
@@ -322,6 +341,12 @@
       border: 1px solid rgba(138, 28, 20, 0.14);
     }
 
+    .entry-card--kids .card-icon {
+      background: var(--kids-soft);
+      color: var(--kids);
+      border: 1px solid rgba(47, 111, 91, 0.18);
+    }
+
     .entry-card--legacy .card-icon {
       background: var(--legacy-soft);
       color: var(--legacy-dark);
@@ -330,17 +355,17 @@
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: 1.52rem;
+      font-size: clamp(1.24rem, 1.7vw, 1.38rem);
       font-weight: 900;
       color: var(--text-primary);
       margin-bottom: 10px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .card-desc {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      line-height: 1.85;
+      line-height: 1.82;
       margin-bottom: 20px;
     }
 
@@ -349,9 +374,9 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 28px;
-      font-size: 0.8rem;
+      gap: 7px;
+      margin-bottom: 26px;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -363,7 +388,7 @@
       font-weight: 500;
     }
 
-    /* 底部按鈕列（margin-top: auto 確保雙卡按鈕永遠水平切齊） */
+    /* 底部按鈕列（margin-top: auto 確保三張卡片按鈕永遠水平切齊） */
     .card-cta {
       margin-top: auto;
       display: flex;
@@ -371,9 +396,9 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 13px 20px;
+      padding: 13px 18px;
       border-radius: var(--radius-sm);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       transition: background-color 0.24s var(--ease), color 0.24s var(--ease), border-color 0.24s var(--ease);
@@ -396,6 +421,17 @@
     .entry-card--new:hover .card-cta {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+    }
+
+    .entry-card--kids .card-cta {
+      background: var(--kids);
+      color: #FFFFFF;
+      border: 1.5px solid var(--kids);
+    }
+
+    .entry-card--kids:hover .card-cta {
+      background: var(--kids-hover);
+      border-color: var(--kids-hover);
     }
 
     .entry-card--legacy .card-cta {
@@ -447,22 +483,24 @@
       }
     }
 
-    @media (max-width: 720px) {
+    /* 中小螢幕改為單欄置中堆疊，避免平板出現 2+1 落單卡片 */
+    @media (max-width: 920px) {
       .portal-shell {
-        padding: 36px 18px 24px;
+        padding: 36px 20px 24px;
       }
 
       .portal-header {
-        margin-bottom: 30px;
+        margin-bottom: 32px;
       }
 
       .cards-grid {
+        max-width: 560px;
         grid-template-columns: 1fr;
         gap: 20px;
       }
 
       .entry-card {
-        padding: 28px 22px 24px;
+        padding: 28px 24px 24px;
       }
 
       .card-title {
@@ -515,7 +553,7 @@
       </div>
     </header>
 
-    <!-- 雙版本入口卡片 -->
+    <!-- 三版本入口卡片選單 -->
     <nav class="cards-grid" aria-label="網站版本選擇">
       <!-- 卡片一：現代化新版紀念網站 -->
       <a class="entry-card entry-card--new" href="https://rongfu193.github.io/rongfu-memorial/">
@@ -524,7 +562,7 @@
         </div>
 
         <div class="card-icon" aria-hidden="true">
-          <!-- 書頁與行動裝置意象圖示 -->
+          <!-- 書頁典藏意象圖示 -->
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
@@ -533,10 +571,11 @@
 
         <h2 class="card-title">新版紀念網站</h2>
         <p class="card-desc">
-          重新排版設計，支援手機、平板與電腦閱讀；提供老照片燈箱放大、影片播放與全站即時搜尋功能。
+          重新排版設計，支援手機、平板與電腦閱讀；結合 AI 照片修復技術重現珍貴歷史影像，並提供老照片燈箱放大、影片播放與全站即時搜尋功能。
         </p>
 
         <div class="card-tags" aria-label="新版特色">
+          <span class="tag-item">AI 照片修復</span>
           <span class="tag-item">手機友善</span>
           <span class="tag-item">燈箱放大</span>
           <span class="tag-item">全站搜尋</span>
@@ -551,8 +590,43 @@
         </div>
       </a>
 
-      <!-- 卡片二：2004 年學生製作原版網站（相對路徑指向同資料夾的 index.htm） -->
-      <a class="entry-card entry-card--legacy" href="index.htm">
+      <!-- 卡片二：適合學生閱讀的兒童故事版 -->
+      <a class="entry-card entry-card--kids" href="https://rongfu193.github.io/rongfu-memorial/kids">
+        <div class="card-badge-row">
+          <span class="card-badge">適合學生閱讀 · 兒童版</span>
+        </div>
+
+        <div class="card-icon" aria-hidden="true">
+          <!-- 溫馨故事與星芒意象圖示 -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <path d="M12 6.5l1.1 2.2 2.4.35-1.75 1.7.41 2.4L12 12l-2.16 1.15.41-2.4-1.75-1.7 2.4-.35L12 6.5z" />
+          </svg>
+        </div>
+
+        <h2 class="card-title">周榮富爺爺的故事兒童版</h2>
+        <p class="card-desc">
+          以淺顯生動的故事方式，帶領小朋友認識周榮富爺爺勤儉奮鬥、熱心助學的溫暖事蹟，適合校園與親子共讀。
+        </p>
+
+        <div class="card-tags" aria-label="兒童版特色">
+          <span class="tag-item">學生共讀</span>
+          <span class="tag-item">故事導讀</span>
+          <span class="tag-item">淺顯易懂</span>
+        </div>
+
+        <div class="card-cta">
+          <span>閱讀兒童版故事</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </div>
+      </a>
+
+      <!-- 卡片三：2004 年學生製作原版網站（完整網址指向原版網站 index.htm） -->
+      <a class="entry-card entry-card--legacy" href="https://rongfu193.github.io/www/index.htm">
         <div class="card-badge-row">
           <span class="card-badge">2004 原版封存</span>
         </div>
